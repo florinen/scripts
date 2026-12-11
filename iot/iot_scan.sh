@@ -1,6 +1,6 @@
 #!/bin/bash
 export PATH="$HOME/.local/bin:$PATH"
-cd $HOME/projects/python-kasa
+# kasa CLI = released python-kasa installed with `uv tool install python-kasa`
 ENV_FILE="$(dirname "$(readlink -f "$0")")/iot_scan.env"
 [ -z "$IOT_SUBNET" ] && [ -f "$ENV_FILE" ] && . "$ENV_FILE"
 SUBNET="${IOT_SUBNET:?set IOT_SUBNET in iot_scan.env (see iot_scan.env.example)}"
@@ -14,7 +14,7 @@ RETRY_DELAY=10
 query() {
   local out i
   for ((i = 1; i <= $2; i++)); do
-    out=$(uv run kasa --host "$1" --json state 2>/dev/null)
+    out=$(kasa --host "$1" --json state 2>/dev/null)
     [[ $? -eq 0 && $out == \{* ]] && { echo "$out"; return 0; }
     [ "$i" -lt "$2" ] && sleep "$RETRY_DELAY"
   done
